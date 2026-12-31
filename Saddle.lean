@@ -216,6 +216,15 @@ import Saddle.TwistedStep
 import Saddle.TwoTerms
 import Saddle.Uniform
 import Saddle.Update
+import Saddle.WLBase
+import Saddle.WLDiag
+import Saddle.WLDiagBand
+import Saddle.WLDilation
+import Saddle.WLMixed
+import Saddle.WLQuad
+import Saddle.WLRate
+import Saddle.WLStop
+import Saddle.WangLi
 import Saddle.Weights
 import Saddle.Witness
 import Saddle.ZeroSupport

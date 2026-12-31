@@ -838,3 +838,13 @@ end Check.V5
 #print axioms Saddle.PaperCheck.intro_no_root
 #check Saddle.PaperCheck.uneven
 #print axioms Saddle.PaperCheck.uneven
+
+-- Corollary 9.4. The known Euclidean radius precedes the method.
+#print Saddle.Hard.Sample.RadiusLaw
+#print Saddle.Hard.Sample.AbsolutePrice
+#check Saddle.Hard.Sample.wl_rate
+#print axioms Saddle.Hard.Sample.wl_rate
+#check Saddle.Hard.Sample.Dilation.resize
+#print axioms Saddle.Hard.Sample.Dilation.resize
+#check Saddle.PaperCheck.wang_li_lower
+#print axioms Saddle.PaperCheck.wang_li_lower

@@ -83,6 +83,14 @@ run_cmd do
       `Saddle.PaperCheck.sharp, `Saddle.PaperCheck.max_compare,
       `Saddle.Hard.Sample.sharp_measurable_full, `Saddle.PaperCheck.upper_budget,
       `Saddle.PaperCheck.paid]),
+    (`Saddle.PaperCheck.wang_li_lower, symmetry ++ [
+      `Saddle.PaperCheck.sphere_price, `Saddle.PaperCheck.max_compare,
+      `Saddle.Hard.Sample.wl_rate, `Saddle.Hard.Sample.wl_unit,
+      `Saddle.Hard.Sample.wl_diag, `Saddle.Hard.Sample.wl_cross, `Saddle.Hard.Sample.wl_mixed,
+      `Saddle.Hard.Sample.finite_family, `Saddle.Hard.Rotation.paper_band,
+      `Saddle.Hard.Sample.Dilation.resize, `Saddle.Hard.Sample.Dilation.books,
+      `Saddle.Hard.Sample.Dilation.predicted, `Saddle.Hard.Sample.Dilation.legal,
+      `Saddle.Hard.Sample.RadiusLaw.expected, `Saddle.Hard.Sample.joint_iff_finite]),
     (`Saddle.PaperCheck.intro_no_root, free ++ symmetry ++ [
       `Saddle.PaperCheck.intro_price, `Saddle.Comparison.equivalent,
       `Saddle.Comparison.unbounded_gap, `Saddle.Hard.Sample.Multi.price_G]),

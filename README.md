@@ -34,9 +34,10 @@ The distinction already occurs for unit moduli, full diagonal bounds $D$ and cro
 ## Read the formal statements
 
 * [Check.lean](Check.lean) expands the main claims and checks declaration types.
-* [PAPER.md](PAPER.md) maps the 19 numbered items, including Assumption 2.1, to the sources.
+* [PAPER.md](PAPER.md) maps the 20 numbered items, including Assumption 2.1, to the sources.
 * [Minimax.lean](Saddle/Minimax.lean) bounds the infimum of uniform full-oracle budgets over arbitrary pairs of dimensions and starts. [Ratio.lean](Saddle/Ratio.lean) checks the examples and the maximum ratio to the bilinear coefficient.
 * [MaxForm.lean](Saddle/MaxForm.lean) gives the bound in Table 1. It checks the coefficient after rescaling, compares it with the sum in (2.3) and transfers both minimax bounds to the maximum form.
+* [WangLi.lean](Saddle/WangLi.lean) proves Corollary 9.4 for absolute Euclidean error at a prescribed, known initial distance. The result is a lower bound. The two-sided result in Theorem 2.3 uses the weighted distance.
 * [BandPaper.lean](Saddle/BandPaper.lean) gives Lemma 9.3 with an explicit sufficient layer dimension and the actual output at the first stop. The [proof guide](PAPER.md#lemma-93) follows the measure-preserving transformations through the proof.
 * [Audit.lean](Audit.lean) rejects new project axioms and checks the transitive axiom dependencies of safe definitions and theorems against `propext`, `Classical.choice` and `Quot.sound`.
 * [ProofPath.lean](ProofPath.lean) checks selected dependencies by traversing proof terms. These include the recursive inner solver, measurable rules and symmetries after adaptive queries.

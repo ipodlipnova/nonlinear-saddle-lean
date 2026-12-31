@@ -1,6 +1,6 @@
 # Guide to the formalization
 
-Page numbers refer to the 20-page manuscript v2. The table lists the statements and their adjacent proofs. For Theorem 9.1 it also lists the concluding argument. Lean names are relative to their enclosing namespaces. Search [Check.lean](Check.lean) for the exposed signatures.
+Page numbers refer to the 20-page manuscript. The table lists the statements and their adjacent proofs. For Theorem 9.1 it also lists the concluding argument. Lean names are relative to their enclosing namespaces. Search [Check.lean](Check.lean) for the exposed signatures.
 
 | Item | Page | Claim | Main declarations |
 |---|---:|---|---|
@@ -23,6 +23,7 @@ Page numbers refer to the 20-page manuscript v2. The table lists the statements 
 | 9.1 | 16, 19 | Random stopping, accuracy criteria and expected cost | [paper_full](Saddle/TracePaper.lean), [sharp_max](Saddle/MaxForm.lean), [joint_iff_finite](Saddle/TraceJoint.lean), [criterion_iff](Saddle/TraceCanonical.lean) |
 | 9.2 | 16–17 | Local agreement before arbitrary embeddings | [paper_cut](Saddle/CutPaper.lean) |
 | 9.3 | 18–19 | Layered rotations and the actual stopped output | [layered_tail_at and layered_tail](Saddle/BandPaper.lean) |
+| 9.4 | 19 | Absolute Euclidean accuracy at fixed radius | [wang_li_lower](Saddle/WangLi.lean), [wl_rate](Saddle/WLRate.lean), [resize](Saddle/WLDilation.lean), [RadiusLaw.expected](Saddle/WLStop.lean) |
 
 ## Oracle models and minimax bounds
 
@@ -57,3 +58,10 @@ The paper uses $M+1$ layers, denoted by `m` in Lean. Set $K=2(M+1)(T+1)$, $k=100
 | Recover both gradient components and the value, process the saved output and bound the tail from $T$ | [band_step](Saddle/Tridiagonal.lean), [read_state](Saddle/Transcript.lean), [tridiagonal_tail](Saddle/LayerTail.lean), [stop_output](Saddle/BandPaper.lean) |
 
 In Lemma 9.2, `cut k` keeps the first $k$ coordinates and corresponds to $P_{k-1}$. Lemmas 9.2 and 9.3 are also checked in their general forms. The final lower bounds use specializations to the hard families.
+
+## Corollary 9.4
+
+[Saddle.PaperCheck.wang_li_lower](Saddle/WangLi.lean) fixes the block bounds, the exact Euclidean distance $R>0$ from zero, and $0<\delta\le R/2$ before choosing a dimension. Every measurable rule may use these data. The guarantee is needed only for smooth tasks on that sphere and may use any criterion in (9.1). On some fixed instance the expected cost exceeds $M L/K$ for an absolute $K>0$, with $M$ as in Table 1 and $L=2\log(R/\delta)$ if $\max(a,b,c)\ge4$, otherwise $L=1$.
+
+* [RadiusLaw](Saddle/WLBase.lean) uses the ordinary Euclidean norm for both the initial radius and the output. [WLMixed](Saddle/WLMixed.lean) measures the hidden tail after scaling the target and output. Queries use the original simulation. [WLQuad](Saddle/WLQuad.lean) controls both blocks on the same rotation event. [WLDiag](Saddle/WLDiag.lean) includes the one-layer example.
+* [WLRate](Saddle/WLRate.lean) chooses a family before the decision rule. [WLDilation](Saddle/WLDilation.lean) changes all radii in that family by one common factor and transports the whole value-and-gradient history. [WLStop](Saddle/WLStop.lean) handles the first stop and the expected number of queries.
