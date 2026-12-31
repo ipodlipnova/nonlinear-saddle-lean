@@ -1,0 +1,53 @@
+# Nonlinear saddle-point problems in Lean 4
+
+Formal proofs accompanying *Optimal Oracle Complexity of Saddle-Point Problems with Nonlinear Coupling* (manuscript v2).
+
+Nhat Trung Nguyen, Ivan Dorofeev, Irina Podlipnova, Yuriy Dorn and Alexander Gasnikov.
+
+## What is proved
+
+Consider a smooth strongly convex–strongly concave function on two finite-dimensional Euclidean spaces. One full query returns both components of the signed gradient. Set
+
+$$
+a=L_x/\mu_x,\qquad b=L_y/\mu_y,\qquad c=L_{xy}/\sqrt{\mu_x\mu_y}.
+$$
+
+The optimal worst-case number of calls to halve the distance in the norm weighted by the two moduli is
+
+$$
+\Theta\!\left(\sqrt{a+b+c\sqrt{ab}+c^2}\right).
+$$
+
+For $F=f+G-g$ with three separate oracles, put $X=L^G_{xx}/\mu_x$, $Y=L^G_{yy}/\mu_y$ and $c=L^G_{xy}/\sqrt{\mu_x\mu_y}$. One deterministic method attains the three bounds simultaneously.
+
+$$
+N_f=O(\sqrt{L_f/\mu_x}),\quad N_g=O(\sqrt{L_g/\mu_y}),\quad
+N_G=O\!\left(1+\sqrt X+\sqrt Y+\sqrt{c\sqrt{XY}}+c\right).
+$$
+
+Each count has a matching worst-case lower bound, possibly on a different instance. A coupling call returns both partial gradients. The lower bound allows known quadratic objectives, exact values, arbitrary query norms and randomized rules with almost-sure stopping. The success probability is at least $2/3$ on each instance and the cost is a worst-case expectation. The dimension may grow with the parameters and accuracy.
+
+Restarts give upper bounds at relative accuracy $0<\varepsilon\le 1/2$. Matching logarithmic dependence is proved for the full oracle when $\max(a,b,c)\ge 4$, and for the coupling when $\max(1+X,1+Y,c)\ge 4$.
+
+## Read the formal statements
+
+* [Check.lean](Check.lean) expands the main claims and checks declaration types.
+* [PAPER.md](PAPER.md) maps the 19 numbered items, including Assumption 2.1, to the sources.
+* [Audit.lean](Audit.lean) rejects new project axioms and checks the transitive axiom dependencies of safe definitions and theorems against `propext`, `Classical.choice` and `Quot.sound`.
+* [ProofPath.lean](ProofPath.lean) checks selected dependencies by traversing proof terms. These include the recursive inner solver, measurable rules and symmetries after adaptive queries.
+
+## Reproduce the checks
+
+Use [Elan](https://github.com/leanprover/elan) with Lake, a POSIX shell and Python 3. Run from a fresh checkout. The first run needs network access to fetch Lean and the pinned dependencies.
+
+```sh
+sh verify.sh
+```
+
+The script checks source hashes, obtains the Mathlib cache, builds with warnings treated as errors, runs the three checks and replays all project modules using `leanchecker` in a separate process. The replay uses the Lean kernel and the imported dependencies. To repeat a check, use the commands in [verify.sh](verify.sh).
+
+Lean is pinned to **4.33.0**. The Mathlib revision is [db584cd6d46c92f209a44c0f1c829460d327499d](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d). Keep the committed Lake manifest. The source checksums cover the proof files, verification scripts and toolchain configuration.
+
+## Scope
+
+Lean checks the formal statements. The correspondence to the paper was reviewed manually. This repository is a mathematical formalization using exact real arithmetic. It provides no numerical performance benchmarks. The manuscript, correspondence, local build products and dependency caches are excluded.
