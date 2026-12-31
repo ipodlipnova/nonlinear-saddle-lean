@@ -1,34 +1,53 @@
 # Guide to the formalization
 
-Page numbers refer to the 20-page manuscript v2. Names in the table are relative to their enclosing namespaces. Search [Check.lean](Check.lean) for the exposed signatures.
+Page numbers refer to the 20-page manuscript v2. The table lists the statements and their adjacent proofs. For Theorem 9.1 it also lists the concluding argument. Lean names are relative to their enclosing namespaces. Search [Check.lean](Check.lean) for the exposed signatures.
 
 | Item | Page | Claim | Main declarations |
 |---|---:|---|---|
 | 2.1 | 3 | Oracle classes and bounds | [Instance](Saddle/Instance.lean), [Full](Saddle/FullField.lean) |
 | 2.2 | 3 | Three budgets on one execution | [Trace.Finite.separate](Saddle/TraceEuclidean.lean), [Multi.first_separate](Saddle/TraceActual.lean) |
-| 2.3 | 3 | Full cost and exact boundary case | [Trace.Finite.full](Saddle/TraceEuclidean.lean), [paper_full](Saddle/TracePaper.lean), [one_call](Saddle/TraceExact.lean) |
+| 2.3 | 3 | Full cost and exact boundary case | [Trace.Finite.full](Saddle/TraceEuclidean.lean), [paper_full](Saddle/TracePaper.lean), [sharp](Saddle/Minimax.lean), [one_call](Saddle/TraceExact.lean) |
 | 2.4 | 3–4 | Known quadratics and free objective calls | [coupling](Saddle/TraceEuclidean.lean), [paper_G](Saddle/TracePaper.lean), [price_G](Saddle/TracePrice.lean), [simulations](Saddle/PartialPrice.lean) |
 | 2.5 | 4 | Individual objective costs | [price_f and price_g](Saddle/TracePrice.lean) |
 | 2.6 | 4 | Common smoothness for the full objective | [common and common_price](Saddle/TraceLimits.lean) |
-| 3.1 | 4–5 | Removing the strong quadratic | [remove_lip](Saddle/RemoveQuadratic.lean) |
+| 3.1 | 4 | Removing the strong quadratic | [remove_lip](Saddle/RemoveQuadratic.lean) |
 | 3.2 | 5 | Uniform algorithm for both scales | [solve_all](Saddle/TraceUniform.lean), [rank_le_four](Saddle/Budgets.lean) |
-| 3.3 | 5–6 | Relative residual with bounded cost | [relative_budget](Saddle/TraceResidual.lean) |
-| 4.1 | 8 | Contraction and step construction | [contraction_at_ceil](Saddle/Energy.lean), [outer_step](Saddle/TraceOuter.lean) |
-| 5.1 | 9 | Base algorithms for one or two terms | [halve](Saddle/TraceTerms.lean) |
-| 5.2 | 9 | Small cross bound | [small](Saddle/TraceLink.lean) |
-| 6.1 | 11 | Smooth hidden interaction | [paper_hidden](Saddle/PaperGeometry.lean) |
-| 6.2 | 12 | Local block with controlled curvature | [paper_local](Saddle/PaperLocal.lean) |
-| 7.1 | 13 | Chain and support growth | [paper_chain](Saddle/PaperGeometry.lean) |
+| 3.3 | 5–6 | Relative residual with bounded cost | [relative_budget](Saddle/TraceResidual.lean), [level](Saddle/TraceLevels.lean) |
+| 4.1 | 8–9 | Contraction and step construction | [contraction_at_ceil](Saddle/Energy.lean), [outer_step](Saddle/TraceOuter.lean) |
+| 5.1 | 9 | Base algorithms for one or two terms | [halve](Saddle/TraceTerms.lean), [two](Saddle/TraceSum.lean) |
+| 5.2 | 9–10 | Small cross bound | [small](Saddle/TraceLink.lean) |
+| 6.1 | 11–12 | Smooth hidden interaction | [paper_hidden](Saddle/PaperGeometry.lean) |
+| 6.2 | 12–13 | Local block with controlled curvature | [paper_local](Saddle/PaperLocal.lean) |
+| 7.1 | 13–14 | Chain and support growth | [paper_chain](Saddle/PaperGeometry.lean) |
 | 8.1 | 14 | Deterministic resisting oracle | [two_completions and weighted_resisting_oracle](Saddle/Resisting.lean) |
-| 9.1 | 16 | Random stopping, accuracy criteria and expected cost | [paper_full](Saddle/TracePaper.lean), [joint_iff_finite](Saddle/TraceJoint.lean), [criterion_iff](Saddle/TraceCanonical.lean) |
-| 9.2 | 16–18 | Local agreement before arbitrary embeddings | [paper_cut](Saddle/CutPaper.lean) |
-| 9.3 | 18–19 | Layered rotations and the actual stopped output | [layered_tail](Saddle/BandPaper.lean) |
+| 9.1 | 16, 19 | Random stopping, accuracy criteria and expected cost | [paper_full](Saddle/TracePaper.lean), [joint_iff_finite](Saddle/TraceJoint.lean), [criterion_iff](Saddle/TraceCanonical.lean) |
+| 9.2 | 16–17 | Local agreement before arbitrary embeddings | [paper_cut](Saddle/CutPaper.lean) |
+| 9.3 | 18–19 | Layered rotations and the actual stopped output | [layered_tail_at and layered_tail](Saddle/BandPaper.lean) |
 
-## Reading notes
+## Oracle models and minimax bounds
 
-* [no_root](Saddle/TraceLimits.lean) states an explicit obstruction to replacing the diagonal maximum by its square root.
-* [seek_meas](Saddle/TraceSkip.lean) handles intervening free queries. The upper algorithm is deterministic and ignores the seed. The rules are jointly measurable in the seed and every finite history.
-* The two partial-gradient simulations bound their **total** cost. They do not prove a separate lower bound for each partial gradient.
-* The inner solver is a hypothesis of Lemma 3.3. The recursive construction discharges it in the final upper bounds.
-* In Lemma 9.2, `cut k` keeps the first $k$ coordinates. For the zero-based indexing of the paper it corresponds to $P_{k-1}$. In Lemma 9.3 the lower bound is evaluated at the first stopped output. Both geometric lemmas are checked separately, and the final lower bounds use specializations to the hard families.
-* Lower bounds may use equal block dimensions and a zero start. Upper bounds allow unequal dimensions and arbitrary starts.
+[Minimax.lean](Saddle/Minimax.lean) defines `PaperCheck.minimax` as the infimum of uniform budgets. For each pair of dimensions and each start, the rule and seed law are chosen before the instance. The stopping time must agree with the first stop almost surely. `PaperCheck.sharp` bounds this infimum for each of the three targets in (9.1). The flags permit function values, impose a pointwise cap, or require seed-independent decisions. These rules are measurable. For unrestricted deterministic histories see [HardAt](Saddle/Adversary.lean) and [deterministic](Saddle/Lower.lean). Equal dimensions and zero start suffice for the lower bound.
+
+In the separate model, [seek_meas](Saddle/TraceSkip.lean) handles intervening free queries. The upper algorithm is deterministic and ignores the seed. [Implements](Saddle/TraceProductRun.lean) uses one schedule for all counters. The two partial-gradient simulations apply to their total count.
+
+[Ratio.lean](Saddle/Ratio.lean) covers the exact example $X=Y=D-1$, $c=\sqrt D$ in the introduction (`intro_price`, `intro_no_root`), the asymmetric full coefficient (`uneven`), the interval of strict dominance (`mixed_window`) and the maximum ratio in Section 2 (`ratio_peak`). [no_root](Saddle/TraceLimits.lean) uses a related parameterization with $X=Y=t^4$.
+
+## Upper-bound assumptions
+
+* Lemma 3.1 uses $0<\mu\le L$. [remove_lip](Saddle/RemoveQuadratic.lean) needs only $\mu\le L$ once the two first-order models are supplied.
+* In Lemma 3.3, [Stages](Saddle/TraceResidual.lean) gives a halving at each level, uniformly over starts and known shifts. [level](Saddle/TraceLevels.lean) constructs these procedures from the lower-rank solver. [solve_all](Saddle/TraceUniform.lean) discharges the induction hypothesis. For the two-term case see [relative_pair](Saddle/TracePair.lean).
+
+## Lemma 9.3
+
+The paper uses $M+1$ layers, denoted by `m` in Lean. Set $K=2(M+1)(T+1)$, $k=10000K+1$ and $d=K+k$. The code uses `n` for $d$. [layered_tail_at](Saddle/BandPaper.lean) covers every $d\ge10001K+1$ and every unit direction. [layered_tail](Saddle/BandPaper.lean) chooses this dimension and the first coordinate vector.
+
+| Proof step | Main declarations |
+|---|---|
+| Signed affine gradient, block bounds and rotated saddle | [Layered](Saddle/BandSection.lean), [Layered.controls](Saddle/BandInput.lean), [band_saddle and pole_length](Saddle/BandSaddle.lean) |
+| Known quantities and the averaging invariant | [Known, Stable and averaging](Saddle/Orbit.lean), [Ready and adjust](Saddle/Stabilizer.lean) |
+| Record a known vector or an equivariant image | [Ready.attach](Saddle/Reveal.lean), [preserve_backward and preserve_forward](Saddle/Moving.lean) |
+| Extend the common frame, including a zero residual | [chooseDir](Saddle/Pick.lean), [State.gain](Saddle/Acquire.lean), [State.probe](Saddle/AdaptiveSymmetry.lean) |
+| Reflect before recording a direction, then average the orthonormal copies | [swap_invariant](Saddle/Exchange.lean), [State.new_copies](Saddle/AdaptiveSymmetry.lean), [Copies.slot and Copies.small](Saddle/FrameAverage.lean) |
+| Recover both gradient components and the value, process the saved output and bound the tail from $T$ | [band_step](Saddle/Tridiagonal.lean), [read_state](Saddle/Transcript.lean), [tridiagonal_tail](Saddle/LayerTail.lean), [stop_output](Saddle/BandPaper.lean) |
+
+In Lemma 9.2, `cut k` keeps the first $k$ coordinates and corresponds to $P_{k-1}$. Lemmas 9.2 and 9.3 are also checked in their general forms. The final lower bounds use specializations to the hard families.

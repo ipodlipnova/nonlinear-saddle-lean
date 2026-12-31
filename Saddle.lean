@@ -90,6 +90,7 @@ import Saddle.LogCut
 import Saddle.Lower
 import Saddle.MassBound
 import Saddle.Metric
+import Saddle.Minimax
 import Saddle.Mirror
 import Saddle.MixedRandom
 import Saddle.Moving
@@ -129,6 +130,7 @@ import Saddle.RandomPrefix
 import Saddle.RandomRange
 import Saddle.Range
 import Saddle.RateBridge
+import Saddle.Ratio
 import Saddle.Readout
 import Saddle.Record
 import Saddle.Recursive

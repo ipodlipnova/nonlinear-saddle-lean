@@ -750,6 +750,8 @@ end LayerTest
 #print axioms Rotation.Layered.controls
 #check Rotation.Layered.center
 #print axioms Rotation.Layered.center
+#check Rotation.layered_tail_at
+#print axioms Rotation.layered_tail_at
 #check Rotation.layered_tail
 #print axioms Rotation.layered_tail
 #print Trace.Solves
@@ -806,3 +808,22 @@ end LayerTest
 #print axioms paper_partial
 end Check.V5
 
+-- The uniform-budget formulation of the minimax bounds and the examples in Sections 1–2.
+#print Saddle.PaperCheck.BudgetsOK
+#print Saddle.PaperCheck.minimax
+#check Saddle.PaperCheck.sharp
+#print axioms Saddle.PaperCheck.sharp
+#check Saddle.PaperCheck.restarts_both
+#print axioms Saddle.PaperCheck.restarts_both
+#check Saddle.PaperCheck.restarts_half
+#print axioms Saddle.PaperCheck.restarts_half
+#check Saddle.PaperCheck.mixed_window
+#print axioms Saddle.PaperCheck.mixed_window
+#check Saddle.PaperCheck.ratio_peak
+#print axioms Saddle.PaperCheck.ratio_peak
+#check Saddle.PaperCheck.intro_price
+#print axioms Saddle.PaperCheck.intro_price
+#check Saddle.PaperCheck.intro_no_root
+#print axioms Saddle.PaperCheck.intro_no_root
+#check Saddle.PaperCheck.uneven
+#print axioms Saddle.PaperCheck.uneven

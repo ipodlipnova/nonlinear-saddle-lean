@@ -28,6 +28,32 @@ theorem stop_output {p : Rules d} {o : Access d} {T : ℕ}
   by_contra! hlt
   exact Bool.noConfusion (hs.symm.trans (hf.2 t (ht.trans_lt hlt)))
 
+/-- Quantitative version of Lemma 9.3. Here m counts layers, n is the
+dimension per layer, and (T+1)*(2*m) includes both vectors of the output. -/
+theorem layered_tail_at (h : Layered w H) {p : Pt m} (hs : SaddleAt w.F p) (T : ℕ)
+    {e : V n} (he : ‖e‖ = 1) (hn : 10001*((T+1)*(2*m))+1 ≤ n) :
+    (∀ x : GroupR m n, SaddleAt (bandTask h.controls e x).F (pole e x p.fst p.snd) ∧
+        ‖pole e x p.fst p.snd‖ = ‖p‖) ∧
+      ∀ q : Rules (m*n), FiniteHistory (fun _ : Unit ↦ q) →
+      let o := fun x ↦ fullInfo (bandTask h.controls e x)
+      (∀ x, ∃ t ≤ T, q.stops (o x) t) →
+      let z := fun x ↦ q.out (q.logbook (o x) (q.index (o x)))
+      let E := {x | 99/100 * (massFrom T p.fst + massFrom T p.snd) ≤
+          ‖z x - pole e x p.fst p.snd‖^2}
+      MeasurableSet E ∧ 99/100 ≤ (haar (GroupR m n)).real E := by
+  refine ⟨fun x ↦ ⟨band_saddle h.controls (h.center hs) e x,
+    pole_length he x p.fst p.snd⟩, ?_⟩
+  intro q hm o hc z E
+  have hz : (fun x ↦ q.predict T (q.logbook (o x) T)) = z :=
+    funext fun x ↦ stop_output (hc x)
+  have hv : Measurable z := by
+    rw [← hz]
+    exact predict_meas ((joint_iff_finite _).mpr hm) (band_meas H e) T
+  refine ⟨measurableSet_le measurable_const ((hv.sub (pole_meas e p.fst p.snd)).norm.pow_const 2),?_⟩
+  unfold E
+  rw [← hz]
+  exact tridiagonal_tail H he p.fst p.snd T hn q ((joint_iff_finite _).mpr hm)
+
 /-- Lemma 9.3 for a quadratic supplied by its signed affine oracle. The event is
 measurable, and uses the actual output even if the algorithm stops before T. -/
 theorem layered_tail (h : Layered w H) {p : Pt m} (hs : SaddleAt w.F p) (T : ℕ) :
@@ -41,17 +67,10 @@ theorem layered_tail (h : Layered w H) {p : Pt m} (hs : SaddleAt w.F p) (T : ℕ
       let E := {x | 99/100 * (massFrom T p.fst + massFrom T p.snd) ≤
           ‖z x - pole e x p.fst p.snd‖^2}
       MeasurableSet E ∧ 99/100 ≤ (haar (GroupR m n)).real E := by
-  obtain ⟨n,e,he,hr,hq⟩ := paper_band h.controls (h.center hs) T
-  refine ⟨n,e,he,hr,?_⟩
-  intro q hm o hc z E
-  have hz : (fun x ↦ q.predict T (q.logbook (o x) T)) = z :=
-    funext fun x ↦ stop_output (hc x)
-  have hv : Measurable z := by
-    rw [← hz]
-    exact predict_meas ((joint_iff_finite _).mpr hm) (band_meas H e) T
-  refine ⟨measurableSet_le measurable_const ((hv.sub (pole_meas e p.fst p.snd)).norm.pow_const 2),?_⟩
-  unfold E
-  rw [← hz]
-  exact hq q hm
+  let n := 10001*((T+1)*(2*m))+1
+  let j : Fin n := ⟨0,Nat.succ_pos _⟩
+  let e := (EuclideanSpace.basisFun (Fin n) ℝ) j
+  have he : ‖e‖ = 1 := (EuclideanSpace.basisFun (Fin n) ℝ).orthonormal.norm_eq_one j
+  exact ⟨n,e,he,layered_tail_at h hs T he le_rfl⟩
 
 end Saddle.Hard.Rotation

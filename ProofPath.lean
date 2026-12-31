@@ -75,7 +75,18 @@ run_cmd do
       `Saddle.Hard.Sample.align, `Saddle.Hard.Sample.extendBlock,
       `Saddle.Hard.Sample.local_tail, `Saddle.Hard.Sample.radii, `Saddle.Hard.Sample.local_certificate,
       `Saddle.Hard.Sample.subFull, `Saddle.Hard.Sample.lift_control]),
-    (`Saddle.Hard.Rotation.layered_tail, symmetry ++ [`Saddle.Hard.Rotation.paper_band,
+    (`Saddle.PaperCheck.sharp, upper ++ symmetry ++ [
+      `Saddle.Hard.Sample.sharp_measurable_full, `Saddle.PaperCheck.upper_budget,
+      `Saddle.PaperCheck.same_book, `Saddle.PaperCheck.first_run,
+      `Saddle.PaperCheck.measurable_implementation, `Saddle.PaperCheck.paid]),
+    (`Saddle.PaperCheck.intro_no_root, free ++ symmetry ++ [
+      `Saddle.PaperCheck.intro_price, `Saddle.Comparison.equivalent,
+      `Saddle.Comparison.unbounded_gap, `Saddle.Hard.Sample.Multi.price_G]),
+    (`Saddle.PaperCheck.ratio_peak, [`Saddle.PaperCheck.ratio_eq]),
+    (`Saddle.Hard.Rotation.paper_band, symmetry ++ [`Saddle.Hard.Rotation.band_saddle,
+      `Saddle.Hard.Rotation.pole_length, `Saddle.Hard.Rotation.tridiagonal_tail]),
+    (`Saddle.Hard.Rotation.layered_tail, symmetry ++ [`Saddle.Hard.Rotation.layered_tail_at,
+      `Saddle.Hard.Rotation.tridiagonal_tail, `Saddle.Hard.Sample.Frame.Copies.small,
       `Saddle.Hard.Rotation.Layered.controls, `Saddle.Hard.Rotation.Layered.center,
       `Saddle.Hard.Rotation.Layered.cross, `Saddle.Hard.Rotation.band_saddle,
       `Saddle.Hard.Rotation.pole_length, `Saddle.Hard.Rotation.stop_output,
@@ -97,5 +108,3 @@ run_cmd do
     for target in expected do
       unless seen.contains target do throwError "{target} was not reached from {root}"
     logInfo m!"PASS {root}\n  {expected}"
-
-

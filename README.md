@@ -2,7 +2,7 @@
 
 Formal proofs accompanying *Optimal Oracle Complexity of Saddle-Point Problems with Nonlinear Coupling* (manuscript v2).
 
-Nhat Trung Nguyen, Ivan Dorofeev, Irina Podlipnova, Yuriy Dorn and Alexander Gasnikov.
+Irina Podlipnova, Nhat Trung Nguyen, Ivan Dorofeev, Ivan Fomin, Yuriy Dorn and Alexander Gasnikov.
 
 ## What is proved
 
@@ -22,17 +22,21 @@ For $F=f+G-g$ with three separate oracles, put $X=L^G_{xx}/\mu_x$, $Y=L^G_{yy}/\
 
 $$
 N_f=O(\sqrt{L_f/\mu_x}),\quad N_g=O(\sqrt{L_g/\mu_y}),\quad
-N_G=O\!\left(1+\sqrt X+\sqrt Y+\sqrt{c\sqrt{XY}}+c\right).
+N_G=O\!\left(1+\sqrt{\max\{X,Y\}}+c+\sqrt{c\sqrt{XY}}\right).
 $$
 
 Each count has a matching worst-case lower bound, possibly on a different instance. A coupling call returns both partial gradients. The lower bound allows known quadratic objectives, exact values, arbitrary query norms and randomized rules with almost-sure stopping. The success probability is at least $2/3$ on each instance and the cost is a worst-case expectation. The dimension may grow with the parameters and accuracy.
 
 Restarts give upper bounds at relative accuracy $0<\varepsilon\le 1/2$. Matching logarithmic dependence is proved for the full oracle when $\max(a,b,c)\ge 4$, and for the coupling when $\max(1+X,1+Y,c)\ge 4$.
 
+The distinction already occurs for unit moduli, full diagonal bounds $D$ and cross bound $\sqrt D$. The general coefficient has order $D^{3/4}$. With known unit quadratics the coupling bounds are $X=Y=D-1$. [`intro_no_root`](Saddle/Ratio.lean) rules out any uniform multiple of $1+\sqrt{D-1}+\sqrt D$ on this family.
+
 ## Read the formal statements
 
 * [Check.lean](Check.lean) expands the main claims and checks declaration types.
 * [PAPER.md](PAPER.md) maps the 19 numbered items, including Assumption 2.1, to the sources.
+* [Minimax.lean](Saddle/Minimax.lean) bounds the infimum of uniform full-oracle budgets over arbitrary pairs of dimensions and starts. [Ratio.lean](Saddle/Ratio.lean) checks the examples and the maximum ratio to the bilinear coefficient.
+* [BandPaper.lean](Saddle/BandPaper.lean) gives Lemma 9.3 with an explicit sufficient layer dimension and the actual output at the first stop. The [proof guide](PAPER.md#lemma-93) follows the measure-preserving transformations through the proof.
 * [Audit.lean](Audit.lean) rejects new project axioms and checks the transitive axiom dependencies of safe definitions and theorems against `propext`, `Classical.choice` and `Quot.sound`.
 * [ProofPath.lean](ProofPath.lean) checks selected dependencies by traversing proof terms. These include the recursive inner solver, measurable rules and symmetries after adaptive queries.
 
