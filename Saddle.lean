@@ -96,6 +96,8 @@ import Saddle.Mirror
 import Saddle.MixedRandom
 import Saddle.Moving
 import Saddle.Normalization
+import Saddle.ObjectivePrice
+import Saddle.ObjectivePure
 import Saddle.Oracle
 import Saddle.Orbit
 import Saddle.Original

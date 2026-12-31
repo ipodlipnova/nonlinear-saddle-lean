@@ -1,6 +1,7 @@
 # Nonlinear saddle-point problems in Lean 4
 
-Formal proofs accompanying *Optimal Oracle Complexity of Saddle-Point Problems with Nonlinear Coupling* (manuscript v2).
+Formal proofs for *Optimal Oracle Complexity of Saddle-Point Problems with Nonlinear Coupling*.
+The references below retain the original 20-page manuscript's numbering unless explicitly marked as revised.
 
 Irina Podlipnova, Nhat Trung Nguyen, Ivan Dorofeev, Ivan Fomin, Yuriy Dorn and Alexander Gasnikov.
 
@@ -29,12 +30,29 @@ Each count has a matching worst-case lower bound, possibly on a different instan
 
 Restarts give upper bounds at relative accuracy $0<\varepsilon\le 1/2$. Matching logarithmic dependence is proved for the full oracle when $\max(a,b,c)\ge 4$, and for the coupling when $\max(1+X,1+Y,c)\ge 4$.
 
+The revised Theorem 2.3(b) also gives the individual lower bounds at relative accuracy $\varepsilon$.
+Let $\kappa_f=L_f/\mu_x$ and $\kappa_g=L_g/\mu_y$.
+For each $i\in\{f,g\}$, even with unlimited calls to the other two oracles,
+some smooth instance requires more than
+
+$$
+\frac{\sqrt{\kappa_i}}{16384}
+\begin{cases}
+2\log(1/\varepsilon), & \kappa_i\ge 4,\\
+1, & \kappa_i<4
+\end{cases}
+$$
+
+calls to oracle $i$, in expectation for randomized methods. Each threshold applies separately.
+The instances can differ for $f$ and $g$.
+
 The distinction already occurs for unit moduli, full diagonal bounds $D$ and cross bound $\sqrt D$. The general coefficient has order $D^{3/4}$. With known unit quadratics the coupling bounds are $X=Y=D-1$. [`intro_no_root`](Saddle/Ratio.lean) rules out any uniform multiple of $1+\sqrt{D-1}+\sqrt D$ on this family.
 
 ## Read the formal statements
 
 * [Check.lean](Check.lean) expands the main claims and checks declaration types.
-* [PAPER.md](PAPER.md) maps the 20 numbered items, including Assumption 2.1, to the sources.
+* [PAPER.md](PAPER.md) maps the original 20 numbered items and the extension of Corollary 2.5 in the revised Theorem 2.3(b) to the sources.
+* [ObjectivePrice.lean](Saddle/ObjectivePrice.lean) treats measurable randomized methods at arbitrary relative accuracy. [ObjectivePure.lean](Saddle/ObjectivePure.lean) treats arbitrary deterministic decisions with no measurability requirement.
 * [Minimax.lean](Saddle/Minimax.lean) bounds the infimum of uniform full-oracle budgets over arbitrary pairs of dimensions and starts. [Ratio.lean](Saddle/Ratio.lean) checks the examples and the maximum ratio to the bilinear coefficient.
 * [MaxForm.lean](Saddle/MaxForm.lean) gives the bound in Table 1. It checks the coefficient after rescaling, compares it with the sum in (2.3) and transfers both minimax bounds to the maximum form.
 * [WangLi.lean](Saddle/WangLi.lean) proves Corollary 9.4 for absolute Euclidean error at a prescribed, known initial distance. The result is a lower bound. The two-sided result in Theorem 2.3 uses the weighted distance.
@@ -56,4 +74,4 @@ Lean is pinned to **4.33.0**. The Mathlib revision is [db584cd6d46c92f209a44c0f1
 
 ## Scope
 
-Lean checks the formal statements. The correspondence to the paper was reviewed manually. This repository is a mathematical formalization using exact real arithmetic. It provides no numerical performance benchmarks. The manuscript, correspondence, local build products and dependency caches are excluded.
+Lean checks the formal statements. The correspondence to the paper was reviewed manually. This repository is a mathematical formalization using exact real arithmetic. The stochastic and Hölder extensions in Section 5 and Appendix D of the revised paper, as well as the numerical experiments, are outside its scope. The manuscript, correspondence, local build products and dependency caches are excluded.

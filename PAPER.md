@@ -1,6 +1,6 @@
 # Guide to the formalization
 
-Page numbers refer to the 20-page manuscript. The table lists the statements and their adjacent proofs. For Theorem 9.1 it also lists the concluding argument. Lean names are relative to their enclosing namespaces. Search [Check.lean](Check.lean) for the exposed signatures.
+The table retains the original numbering and page references of the 20-page manuscript. For Theorem 9.1 it also lists the concluding argument. Lean names are relative to their enclosing namespaces. Search [Check.lean](Check.lean) for the exposed signatures.
 
 | Item | Page | Claim | Main declarations |
 |---|---:|---|---|
@@ -8,7 +8,7 @@ Page numbers refer to the 20-page manuscript. The table lists the statements and
 | 2.2 | 3 | Three budgets on one execution | [Trace.Finite.separate](Saddle/TraceEuclidean.lean), [Multi.first_separate](Saddle/TraceActual.lean) |
 | 2.3 | 3 | Full cost and exact boundary case | [Trace.Finite.full](Saddle/TraceEuclidean.lean), [paper_full](Saddle/TracePaper.lean), [sharp](Saddle/Minimax.lean), [sharp_max](Saddle/MaxForm.lean), [one_call](Saddle/TraceExact.lean) |
 | 2.4 | 3–4 | Known quadratics and free objective calls | [coupling](Saddle/TraceEuclidean.lean), [paper_G](Saddle/TracePaper.lean), [price_G](Saddle/TracePrice.lean), [simulations](Saddle/PartialPrice.lean) |
-| 2.5 | 4 | Individual objective costs | [price_f and price_g](Saddle/TracePrice.lean) |
+| 2.5 | 4 | Individual objective costs for halving | [price_f and price_g](Saddle/TracePrice.lean), extended in [revised Theorem 2.3(b)](#revised-theorem-23b) |
 | 2.6 | 4 | Common smoothness for the full objective | [common and common_price](Saddle/TraceLimits.lean) |
 | 3.1 | 4 | Removing the strong quadratic | [remove_lip](Saddle/RemoveQuadratic.lean) |
 | 3.2 | 5 | Uniform algorithm for both scales | [solve_all](Saddle/TraceUniform.lean), [rank_le_four](Saddle/Budgets.lean) |
@@ -24,6 +24,38 @@ Page numbers refer to the 20-page manuscript. The table lists the statements and
 | 9.2 | 16–17 | Local agreement before arbitrary embeddings | [paper_cut](Saddle/CutPaper.lean) |
 | 9.3 | 18–19 | Layered rotations and the actual stopped output | [layered_tail_at and layered_tail](Saddle/BandPaper.lean) |
 | 9.4 | 19 | Absolute Euclidean accuracy at fixed radius | [wang_li_lower](Saddle/WangLi.lean), [wl_rate](Saddle/WLRate.lean), [resize](Saddle/WLDilation.lean), [RadiusLaw.expected](Saddle/WLStop.lean) |
+
+## Revised Theorem 2.3(b)
+
+The revised paper combines the old Corollaries 2.4 and 2.5 in Theorem 2.3.
+Part (b) extends the old halving result to all $0<\varepsilon\le 1/2$.
+For the selected objective, the lower bound is $\sqrt{\kappa}/16384$ for all condition
+numbers and $\sqrt{\kappa}\log(1/\varepsilon)/8192$ for $\kappa\ge4$.
+See `objectiveRate_base` and `objectiveRate_log` in [ObjectivePrice.lean](Saddle/ObjectivePrice.lean).
+All four theorems below are in `Saddle.Hard.Sample.Multi`.
+
+| Paid oracle | Arbitrary deterministic rule | Measurable randomized rule |
+|---|---|---|
+| $\nabla f$ | [pure_f_rate](Saddle/ObjectivePure.lean) | [price_f_rate](Saddle/ObjectivePrice.lean) |
+| $\nabla g$ | [pure_g_rate](Saddle/ObjectivePure.lean) | [price_g_rate](Saddle/ObjectivePrice.lean) |
+
+The dimension is fixed before the method. Each lower bound uses a smooth objective
+(`InfDiff`), a known quadratic for the other objective and $G=0$. Each query may return
+the value of the queried component along with its gradient. There is no bound on
+the number of free queries between paid ones.
+
+* [smooth_f and smooth_g](Saddle/HistoryObjectives.lean) give the one-oracle bounds.
+* [Pure.simulation](Saddle/ObjectivePure.lean) preserves the paid count and the output
+  for deterministic methods. Their state can be the entire transcript. No measurable
+  structure on it is needed. The unit seed in `pure_axis` gives constant cost and error
+  for each fixed input.
+* For randomized decision rules, [reduction](Saddle/TraceSeparateLower.lean) simulates
+  free replies measurably and [actual_price](Saddle/TracePrice.lean) counts paid queries
+  up to the actual first stop. The proof of `price_axis` applies
+  [criterion_iff](Saddle/TraceCanonical.lean) at the requested accuracy.
+
+The stochastic and Hölder results of Section 5 and Appendix D and the experiments
+of the revised manuscript are outside the formalization.
 
 ## Oracle models and minimax bounds
 

@@ -36,6 +36,12 @@ run_cmd do
   let free := [`Saddle.Hard.Sample.Multi.single_joint, `Saddle.Hard.Sample.Multi.seek_meas,
     `Saddle.Hard.Sample.Multi.simulation, `Saddle.Hard.Sample.Multi.actual,
     `Saddle.Hard.Sample.Multi.cost, `Saddle.Hard.Sample.criterion_iff]
+  let axis := [`Saddle.Hard.Sample.random_first, `Saddle.Hard.Sample.axis_charge,
+    `Saddle.Hard.Sample.Multi.fixed_G, `Saddle.Hard.Sample.smooth_section]
+  let pureAxis := axis ++ [`Saddle.Hard.Sample.Multi.pure_axis,
+    `Saddle.Hard.Sample.Multi.Pure.simulation, `Saddle.Hard.Sample.Multi.Pure.seek_free]
+  let randomAxis := axis ++ free ++ [`Saddle.Hard.Sample.Multi.price_axis,
+    `Saddle.Hard.Sample.Multi.reduction, `Saddle.Hard.Sample.Multi.actual_price]
   let base := endpoints.map fun root ↦
     (root, if root == `Saddle.Hard.Rotation.tridiagonal_tail then symmetry else symmetry ++ concrete)
   let extra : List (Name × List Name) := [
@@ -63,6 +69,14 @@ run_cmd do
     (`Saddle.Hard.Sample.Multi.price_G, free ++ symmetry ++ concrete),
     (`Saddle.Hard.Sample.Multi.price_f, free),
     (`Saddle.Hard.Sample.Multi.price_g, free),
+    (`Saddle.Hard.Sample.Multi.price_f_rate, randomAxis ++
+      [`Saddle.Hard.Sample.smooth_f, `Saddle.Hard.Sample.Multi.fixed_g]),
+    (`Saddle.Hard.Sample.Multi.price_g_rate, randomAxis ++
+      [`Saddle.Hard.Sample.smooth_g, `Saddle.Hard.Sample.Multi.fixed_f]),
+    (`Saddle.Hard.Sample.Multi.pure_f_rate, pureAxis ++
+      [`Saddle.Hard.Sample.smooth_f, `Saddle.Hard.Sample.Multi.fixed_g]),
+    (`Saddle.Hard.Sample.Multi.pure_g_rate, pureAxis ++
+      [`Saddle.Hard.Sample.smooth_g, `Saddle.Hard.Sample.Multi.fixed_f]),
     (`Saddle.Oracle.Trace.Finite.no_root, free ++ symmetry ++ concrete),
     (`Saddle.Oracle.Trace.Finite.full, upper ++ general),
     (`Saddle.Oracle.Trace.Finite.separate, upper ++ general),

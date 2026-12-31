@@ -491,6 +491,27 @@ example (A : Params) : Multi.Price A 0 (1/2) (√(A.Lf/A.μx)/16384)
 example (A : Params) : Multi.Price A 1 (1/2) (√(A.Lg/A.μy)/16384)
     (fun w ↦ (∀ x y, w.G x y = 0) ∧ w.f = quad A.μx ∧ InfDiff w.g) := Multi.price_g A
 
+/-- Revised Theorem 2.3(b), with arbitrary relative accuracy and a threshold for f only.
+The cost counts calls to f in the actual adaptive, three-oracle execution. -/
+example (A : Params) (ε : ℝ) (he : 0 < ε) (hu : ε ≤ 1 / 2) :
+    let κ := A.Lf / A.μx
+    let b := √κ * (if 4 ≤ κ then 2 * log (1 / ε) else 1) / 16384
+    Multi.Price A 0 ε b
+      (fun w ↦ (∀ x y, w.G x y = 0) ∧ w.g = quad A.μy ∧ ContDiff ℝ ∞ w.f) ∧
+    Multi.PurePrice A 0 ε b
+      (fun w ↦ (∀ x y, w.G x y = 0) ∧ w.g = quad A.μy ∧ ContDiff ℝ ∞ w.f) :=
+  ⟨Multi.price_f_rate A ε he hu, Multi.pure_f_rate A ε he hu⟩
+
+/-- The threshold for g is independent of the condition number of f. -/
+example (A : Params) (ε : ℝ) (he : 0 < ε) (hu : ε ≤ 1 / 2) :
+    let κ := A.Lg / A.μy
+    let b := √κ * (if 4 ≤ κ then 2 * log (1 / ε) else 1) / 16384
+    Multi.Price A 1 ε b
+      (fun w ↦ (∀ x y, w.G x y = 0) ∧ w.f = quad A.μx ∧ ContDiff ℝ ∞ w.g) ∧
+    Multi.PurePrice A 1 ε b
+      (fun w ↦ (∀ x y, w.G x y = 0) ∧ w.f = quad A.μx ∧ ContDiff ℝ ∞ w.g) :=
+  ⟨Multi.price_g_rate A ε he hu, Multi.pure_g_rate A ε he hu⟩
+
 example (L : ℝ) (hL : 0 < L) :
     ∃ t : ℝ, 1 ≤ t ∧ Multi.Price (testFamily t) 2 (1/2) (L*(1+t^2+t^2))
       (fun w ↦ w.f = quad 1 ∧ w.g = quad 1 ∧ SmoothPayoff w.G) :=
@@ -734,6 +755,20 @@ end LayerTest
 #print axioms Multi.price_f
 #check Multi.price_g
 #print axioms Multi.price_g
+#print Multi.Pure
+#print Multi.Pure.Run
+#print Multi.PurePrice
+#print Multi.objectiveRate
+#check Multi.objectiveRate_base
+#check Multi.objectiveRate_log
+#check Multi.price_f_rate
+#print axioms Multi.price_f_rate
+#check Multi.price_g_rate
+#print axioms Multi.price_g_rate
+#check Multi.pure_f_rate
+#print axioms Multi.pure_f_rate
+#check Multi.pure_g_rate
+#print axioms Multi.pure_g_rate
 #check paper_cut
 #print axioms paper_cut
 #check arbitrary_embedding

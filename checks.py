@@ -32,11 +32,13 @@ if len(sys.argv) == 3:
     replay = re.findall(r"^replaying (Saddle(?:\.[\w.]+)?)\s*$", read(sys.argv[1]), re.M)
     require(sorted(replay) == sorted(modules | {"Saddle"}), "Incomplete kernel replay")
     paths = re.findall(r"^PASS (Saddle\.[\w.]+)", read(sys.argv[2]), re.M)
-    require(len(paths) == len(set(paths)) == 33, "Incomplete or duplicate dependency checks")
+    require(len(paths) == len(set(paths)) == 37, "Incomplete or duplicate dependency checks")
     required_paths = {"Saddle.PaperCheck.sharp", "Saddle.PaperCheck.sharp_max",
                       "Saddle.PaperCheck.wang_li_lower", "Saddle.PaperCheck.intro_no_root",
                       "Saddle.PaperCheck.ratio_peak", "Saddle.Hard.Rotation.paper_band",
-                      "Saddle.Hard.Rotation.layered_tail"}
+                      "Saddle.Hard.Rotation.layered_tail",
+                      "Saddle.Hard.Sample.Multi.price_f_rate", "Saddle.Hard.Sample.Multi.price_g_rate",
+                      "Saddle.Hard.Sample.Multi.pure_f_rate", "Saddle.Hard.Sample.Multi.pure_g_rate"}
     require(required_paths <= set(paths), "Missing paper-specific dependency checks")
     print(f"PASS. Replayed {len(replay)} modules and checked {len(paths)} dependency entries.")
 elif len(sys.argv) != 1:
