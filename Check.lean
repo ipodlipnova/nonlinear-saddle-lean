@@ -817,6 +817,17 @@ end Check.V5
 #print axioms Saddle.PaperCheck.restarts_both
 #check Saddle.PaperCheck.restarts_half
 #print axioms Saddle.PaperCheck.restarts_half
+
+-- Table 1 and equation (2.3). Keep the sum for the exact ratio in Section 2.
+#print Saddle.PaperCheck.maxForm
+#print Saddle.PaperCheck.rescaled
+#check Saddle.PaperCheck.block_identity
+#print axioms Saddle.PaperCheck.block_identity
+#check Saddle.PaperCheck.max_compare
+#print axioms Saddle.PaperCheck.max_compare
+#check Saddle.PaperCheck.sharp_max
+#print axioms Saddle.PaperCheck.sharp_max
+
 #check Saddle.PaperCheck.mixed_window
 #print axioms Saddle.PaperCheck.mixed_window
 #check Saddle.PaperCheck.ratio_peak

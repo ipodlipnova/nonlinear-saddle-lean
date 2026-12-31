@@ -79,6 +79,10 @@ run_cmd do
       `Saddle.Hard.Sample.sharp_measurable_full, `Saddle.PaperCheck.upper_budget,
       `Saddle.PaperCheck.same_book, `Saddle.PaperCheck.first_run,
       `Saddle.PaperCheck.measurable_implementation, `Saddle.PaperCheck.paid]),
+    (`Saddle.PaperCheck.sharp_max, upper ++ symmetry ++ [
+      `Saddle.PaperCheck.sharp, `Saddle.PaperCheck.max_compare,
+      `Saddle.Hard.Sample.sharp_measurable_full, `Saddle.PaperCheck.upper_budget,
+      `Saddle.PaperCheck.paid]),
     (`Saddle.PaperCheck.intro_no_root, free ++ symmetry ++ [
       `Saddle.PaperCheck.intro_price, `Saddle.Comparison.equivalent,
       `Saddle.Comparison.unbounded_gap, `Saddle.Hard.Sample.Multi.price_G]),

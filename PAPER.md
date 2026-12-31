@@ -6,7 +6,7 @@ Page numbers refer to the 20-page manuscript v2. The table lists the statements 
 |---|---:|---|---|
 | 2.1 | 3 | Oracle classes and bounds | [Instance](Saddle/Instance.lean), [Full](Saddle/FullField.lean) |
 | 2.2 | 3 | Three budgets on one execution | [Trace.Finite.separate](Saddle/TraceEuclidean.lean), [Multi.first_separate](Saddle/TraceActual.lean) |
-| 2.3 | 3 | Full cost and exact boundary case | [Trace.Finite.full](Saddle/TraceEuclidean.lean), [paper_full](Saddle/TracePaper.lean), [sharp](Saddle/Minimax.lean), [one_call](Saddle/TraceExact.lean) |
+| 2.3 | 3 | Full cost and exact boundary case | [Trace.Finite.full](Saddle/TraceEuclidean.lean), [paper_full](Saddle/TracePaper.lean), [sharp](Saddle/Minimax.lean), [sharp_max](Saddle/MaxForm.lean), [one_call](Saddle/TraceExact.lean) |
 | 2.4 | 3–4 | Known quadratics and free objective calls | [coupling](Saddle/TraceEuclidean.lean), [paper_G](Saddle/TracePaper.lean), [price_G](Saddle/TracePrice.lean), [simulations](Saddle/PartialPrice.lean) |
 | 2.5 | 4 | Individual objective costs | [price_f and price_g](Saddle/TracePrice.lean) |
 | 2.6 | 4 | Common smoothness for the full objective | [common and common_price](Saddle/TraceLimits.lean) |
@@ -20,13 +20,19 @@ Page numbers refer to the 20-page manuscript v2. The table lists the statements 
 | 6.2 | 12–13 | Local block with controlled curvature | [paper_local](Saddle/PaperLocal.lean) |
 | 7.1 | 13–14 | Chain and support growth | [paper_chain](Saddle/PaperGeometry.lean) |
 | 8.1 | 14 | Deterministic resisting oracle | [two_completions and weighted_resisting_oracle](Saddle/Resisting.lean) |
-| 9.1 | 16, 19 | Random stopping, accuracy criteria and expected cost | [paper_full](Saddle/TracePaper.lean), [joint_iff_finite](Saddle/TraceJoint.lean), [criterion_iff](Saddle/TraceCanonical.lean) |
+| 9.1 | 16, 19 | Random stopping, accuracy criteria and expected cost | [paper_full](Saddle/TracePaper.lean), [sharp_max](Saddle/MaxForm.lean), [joint_iff_finite](Saddle/TraceJoint.lean), [criterion_iff](Saddle/TraceCanonical.lean) |
 | 9.2 | 16–17 | Local agreement before arbitrary embeddings | [paper_cut](Saddle/CutPaper.lean) |
 | 9.3 | 18–19 | Layered rotations and the actual stopped output | [layered_tail_at and layered_tail](Saddle/BandPaper.lean) |
 
 ## Oracle models and minimax bounds
 
 [Minimax.lean](Saddle/Minimax.lean) defines `PaperCheck.minimax` as the infimum of uniform budgets. For each pair of dimensions and each start, the rule and seed law are chosen before the instance. The stopping time must agree with the first stop almost surely. `PaperCheck.sharp` bounds this infimum for each of the three targets in (9.1). The flags permit function values, impose a pointwise cap, or require seed-independent decisions. These rules are measurable. For unrestricted deterministic histories see [HardAt](Saddle/Adversary.lean) and [deterministic](Saddle/Lower.lean). Equal dimensions and zero start suffice for the lower bound.
+
+[MaxForm.lean](Saddle/MaxForm.lean) connects rows 3 and 5 of Table 1 (p. 2) with equation (2.3) and Theorem 2.3 (p. 3). The three results are in `Saddle.PaperCheck`.
+
+* `block_identity` rewrites $L L_{xy}/(\mu_x\mu_y)$ as $\max\{c\sqrt{ab},c^2\}$ for the rescaled value $L=\max\{\sqrt{L_xL_y},L_{xy}\}$. This checks the algebra in the comparison with Wang and Li. Their algorithm and convergence theorem are outside the formalization.
+* `max_compare` proves $M\le K\le\sqrt{2}\,M$, where $M=\sqrt{a+b+\max\{c\sqrt{ab},c^2\}}$ and $K=\sqrt{a+b+c\sqrt{ab}+c^2}$. The exact ratio calculation in `ratio_peak` uses $K$.
+* `sharp_max` derives both minimax bounds for $M$ from `sharp` and `max_compare` with the same accuracy criteria and parameter regimes.
 
 In the separate model, [seek_meas](Saddle/TraceSkip.lean) handles intervening free queries. The upper algorithm is deterministic and ignores the seed. [Implements](Saddle/TraceProductRun.lean) uses one schedule for all counters. The two partial-gradient simulations apply to their total count.
 

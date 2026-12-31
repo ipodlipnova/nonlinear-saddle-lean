@@ -89,6 +89,7 @@ import Saddle.LocalSaddle
 import Saddle.LogCut
 import Saddle.Lower
 import Saddle.MassBound
+import Saddle.MaxForm
 import Saddle.Metric
 import Saddle.Minimax
 import Saddle.Mirror
