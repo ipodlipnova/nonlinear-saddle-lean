@@ -48,6 +48,10 @@ The instances can differ for $f$ and $g$.
 
 The distinction already occurs for unit moduli, full diagonal bounds $D$ and cross bound $\sqrt D$. The general coefficient has order $D^{3/4}$. With known unit quadratics the coupling bounds are $X=Y=D-1$. [`intro_no_root`](Saddle/Ratio.lean) rules out any uniform multiple of $1+\sqrt{D-1}+\sqrt D$ on this family.
 
+## Stochastic and Hölder-smooth terms
+
+The [guide to Section 5 and Appendix D](PAPER.md#section-5-and-appendix-d) uses the revised numbering. For two independently sampled composite oracles and an exact coupling oracle, the proofs cover both [recursive sliding](Saddle/SlidingFresh.lean) and the [two-level method](Saddle/BatchedOracle.lean). They establish weighted mean-square accuracy and separate query counts. [Proposition D.1](Saddle/VarianceSaddle.lean) gives the variance lower bound under adaptive stopping. The question of attaining all three preferred rates at once remains open.
+
 ## Read the formal statements
 
 * [Check.lean](Check.lean) expands the main claims and checks declaration types.
@@ -74,4 +78,4 @@ Lean is pinned to **4.33.0**. The Mathlib revision is [db584cd6d46c92f209a44c0f1
 
 ## Scope
 
-Lean checks the formal statements. The correspondence to the paper was reviewed manually. This repository is a mathematical formalization using exact real arithmetic. The stochastic and Hölder extensions in Section 5 and Appendix D of the revised paper, as well as the numerical experiments, are outside its scope. The manuscript, correspondence, local build products and dependency caches are excluded.
+Lean checks the formal statements. The correspondence to the paper was reviewed manually. This repository is a mathematical formalization using exact real arithmetic. Literature comparisons and numerical experiments are outside its scope. The guide identifies differences between the formal and written proofs. The manuscript, correspondence, local build products and dependency caches are excluded.

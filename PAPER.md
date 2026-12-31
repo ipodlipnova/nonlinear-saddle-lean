@@ -54,8 +54,34 @@ the number of free queries between paid ones.
   up to the actual first stop. The proof of `price_axis` applies
   [criterion_iff](Saddle/TraceCanonical.lean) at the requested accuracy.
 
-The stochastic and Hölder results of Section 5 and Appendix D and the experiments
-of the revised manuscript are outside the formalization.
+## Section 5 and Appendix D
+
+Here the numbering follows the revised manuscript. All names in this section are relative to `Saddle`. The two top-level results are [Sliding.proposition52_fresh](Saddle/SlidingFresh.lean) in `Stochastic` and [Holder.theorem54_fresh](Saddle/BatchedOracle.lean). They take the two response functions and fresh samples as inputs. They give a bound on the expected squared distance in the original weighted norm and separate bounds on the three oracle counts. The sample counts for the two-level method are deterministic. Bounds on its exact queries and on all three sliding counts hold on each path.
+
+| Paper | Formal statement or construction |
+|---|---|
+| Assumption 5.1 | [Holder.Data](Saddle/Holder.lean), [Holder.Raw](Saddle/HolderOriginal.lean), [Noisy.Fresh](Saddle/BatchedSequence.lean). The variance bound is a second moment of the centered response. |
+| Section 5.1 | [Holder.Raw.original_exists](Saddle/HolderOriginal.lean) gives existence and uniqueness, including exponent zero, using [proximal contraction](Saddle/HolderInclusion.lean). [The normalization lemmas](Saddle/HolderNormalize.lean) transform the gradients, variances and error. [The restart sum](Saddle/SlidingBudgetOrder.lean) includes the explicit geometric factor and the endpoint at exponent one. |
+| Proposition 5.2 | [SlidingFresh](Saddle/SlidingFresh.lean) gives the result in physical coordinates. [SlidingExecution](Saddle/SlidingExecution.lean) constructs the restarted trajectory, [SlideMeter](Saddle/SlideMeter.lean) counts its calls and [SlidingBudgetTotals](Saddle/SlidingBudgetTotals.lean) bounds the totals. |
+| Lemma 5.3 | [Noisy.Run.asymmetric and contraction](Saddle/NoisyRun.lean) prove the two coefficients for the noise. [Step.energy_drop](Saddle/NoisyEnergy.lean) uses stationarity at the saddle, independently of the chosen subgradient at a query. |
+| Theorem 5.4 | [BatchedOracle](Saddle/BatchedOracle.lean) combines the sample schedule with [HolderTheorem](Saddle/HolderTheorem.lean). [TwoLevelOrder](Saddle/TwoLevelOrder.lean) handles both block orders. [StochasticStage](Saddle/StochasticStage.lean) gives the factor 703/1440. [Restart](Saddle/Restart.lean) and [StochasticCost](Saddle/StochasticCost.lean) bound the three totals. |
+| Section 5.4, Table 4 | [StochasticTable](Saddle/StochasticTable.lean) and [RadiusObjectivePrice](Saddle/RadiusObjectivePrice.lean) give the deterministic contributions for squared error. [StochasticComparison](Saddle/StochasticComparison.lean) checks the smooth specialization, the balanced case, polynomial growth of the extra term and the unbounded residual ratio. |
+| Appendix D, scalar model | [HolderSegment](Saddle/HolderSegment.lean), [HolderModel](Saddle/HolderModel.lean) and [HolderSharp](Saddle/HolderSharp.lean) prove the inequality, the exact scalar maximum, its threshold and the stage-length equivalence. |
+| Proposition D.1 | [Variance.Method.saddle_D1](Saddle/VarianceSaddle.lean) treats both player orderings. [VarianceActual](Saddle/VarianceActual.lean) identifies expected cost with the number of paid samples before the first stop. |
+
+### Oracle assumptions and proof details
+
+The filtration contains the information available before each draw. The seed at that position is independent of that information. The two oracles may have different seed spaces. [BatchedFresh](Saddle/BatchedFresh.lean) proves conditional moment inequalities for adaptive points from the corresponding fixed-query bounds. [BatchedSchedule](Saddle/BatchedSchedule.lean) allocates disjoint positions to successive batches, and [SlideModelFresh](Saddle/SlideModelFresh.lean) handles almost surely measurable inputs to sliding.
+
+The proof of sliding includes the recursion. [SlideAdapted](Saddle/SlideAdapted.lean) constructs an adapted execution. [SlideRate](Saddle/SlideRate.lean) proves the weak-gap estimate against a fixed comparator. [SlideModelList](Saddle/SlideModelList.lean) and [SlidingBudgetRound](Saddle/SlidingBudgetRound.lean) use sorted budgets and rounded loop lengths for at most three active pairs. [SlidingDispatch](Saddle/SlidingDispatch.lean) treats a zero-variance affine term by one cached query. The [tree evaluation](Saddle/SlideBill.lean) counts one function request and two operator requests per visit. Only the operator of the joint pair incurs a coupling charge.
+
+For the two-level bound, [StochasticInner](Saddle/StochasticInner.lean) constructs the inner program from the deterministic solver. It permits recomputation of the previous coupling value and counts that query. The bounds on the two stochastic gradients retain the constants 33 and 1600. The absolute constant for the exact coupling is conservative.
+
+For Table 4, the fixed-radius deterministic witnesses and the Gaussian witnesses may be different. The uniform budget must dominate both. `Hard.Sample.Multi.objective_budget` combines these inequalities. No lower bound for the Hölder powers below exponent one is asserted.
+
+For Proposition D.1, the [formal proof](Saddle/VarianceBound.lean) uses Gaussian affinity and a finite-horizon induction. It covers arbitrary measurable state, independent initial randomness, free transitions and almost sure termination. It gives the stronger constant 1/4 for the noisy coordinate and derives the stated 1/8 for the full weighted error. The manuscript's proof using relative entropy and Pinsker's inequality has not been separately formalized.
+
+Comparisons with other papers, the open question on simultaneous rates and the numerical experiments remain outside the scope of these proofs.
 
 ## Oracle models and minimax bounds
 

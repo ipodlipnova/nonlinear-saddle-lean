@@ -883,3 +883,87 @@ end Check.V5
 #print axioms Saddle.Hard.Sample.Dilation.resize
 #check Saddle.PaperCheck.wang_li_lower
 #print axioms Saddle.PaperCheck.wang_li_lower
+
+-- Section 5 and Appendix D of the revised paper
+#check Saddle.Holder.Raw.original_exists
+#print axioms Saddle.Holder.Raw.original_exists
+#check Saddle.Holder.scalar_threshold
+#print axioms Saddle.Holder.scalar_threshold
+#check Saddle.Holder.Data.stage
+#print axioms Saddle.Holder.Data.stage
+#check Saddle.Noisy.Draws.of_fresh
+#print axioms Saddle.Noisy.Draws.of_fresh
+#check Saddle.Noisy.Run.contraction
+#print axioms Saddle.Noisy.Run.contraction
+#check Saddle.Stochastic.solver
+#print axioms Saddle.Stochastic.solver
+#check Saddle.Stochastic.theorem54
+#print axioms Saddle.Stochastic.theorem54
+#check Saddle.Holder.theorem54_original
+#print axioms Saddle.Holder.theorem54_original
+#check Saddle.Stochastic.smooth_separation
+#print axioms Saddle.Stochastic.smooth_separation
+#check Saddle.Stochastic.holder_growth
+#print axioms Saddle.Stochastic.holder_growth
+#check Saddle.Stochastic.Sliding.geometric_bound
+#print axioms Saddle.Stochastic.Sliding.geometric_bound
+#check Saddle.Stochastic.Sliding.Run.rate
+#print axioms Saddle.Stochastic.Sliding.Run.rate
+#check Saddle.Stochastic.Sliding.arranged_series
+#print axioms Saddle.Stochastic.Sliding.arranged_series
+#check Saddle.Stochastic.Sliding.proposition52
+#print axioms Saddle.Stochastic.Sliding.proposition52
+#check Saddle.Variance.Method.actual_D1
+#print axioms Saddle.Variance.Method.actual_D1
+#check Saddle.Hard.Sample.Multi.table_G
+#print axioms Saddle.Hard.Sample.Multi.table_G
+#check Saddle.Hard.Sample.Multi.squared_f
+#print axioms Saddle.Hard.Sample.Multi.squared_f
+#check Saddle.Hard.Sample.Multi.squared_g
+#print axioms Saddle.Hard.Sample.Multi.squared_g
+#check Saddle.Holder.Data.diameter
+#print axioms Saddle.Holder.Data.diameter
+#check Saddle.Noisy.Fresh.batch
+#print axioms Saddle.Noisy.Fresh.batch
+#check Saddle.Noisy.Fresh.observed
+#print axioms Saddle.Noisy.Fresh.observed
+#check Saddle.Holder.theorem54_fresh
+#print axioms Saddle.Holder.theorem54_fresh
+#check Saddle.Stochastic.Sliding.billed
+#print axioms Saddle.Stochastic.Sliding.billed
+#check Saddle.Stochastic.Sliding.proposition52_fresh
+#print axioms Saddle.Stochastic.Sliding.proposition52_fresh
+#check Saddle.Hard.Sample.Multi.squared_G
+#print axioms Saddle.Hard.Sample.Multi.squared_G
+#check Saddle.Hard.Sample.Multi.remainder_pair
+#print axioms Saddle.Hard.Sample.Multi.remainder_pair
+#check Saddle.Variance.Method.saddle_D1
+#print axioms Saddle.Variance.Method.saddle_D1
+#check Saddle.Stochastic.balanced_example
+#print axioms Saddle.Stochastic.balanced_example
+#check Saddle.Stochastic.residual_unbounded
+#print axioms Saddle.Stochastic.residual_unbounded
+#check Saddle.Stochastic.Sliding.smooth_order
+#print axioms Saddle.Stochastic.Sliding.smooth_order
+#check Saddle.Variance.Method.actual_lower
+#print axioms Saddle.Variance.Method.actual_lower
+#check Saddle.Hard.Sample.Multi.objective_budget
+#print axioms Saddle.Hard.Sample.Multi.objective_budget
+#check Saddle.Stochastic.Sliding.metered52
+#print axioms Saddle.Stochastic.Sliding.metered52
+#check Saddle.Stochastic.Sliding.blocks_distinct
+#print axioms Saddle.Stochastic.Sliding.blocks_distinct
+#check Saddle.Stochastic.Sliding.table_at
+#print axioms Saddle.Stochastic.Sliding.table_at
+#check Saddle.Noisy.Run.asymmetric
+#print axioms Saddle.Noisy.Run.asymmetric
+#check Saddle.Holder.Data.affine
+#print axioms Saddle.Holder.Data.affine
+#check Saddle.Variance.gaussian_moments
+#print axioms Saddle.Variance.gaussian_moments
+#check Saddle.Variance.affine_data
+#print axioms Saddle.Variance.affine_data
+#check Saddle.Holder.forward_contraction
+#print axioms Saddle.Holder.forward_contraction
+#check Saddle.Stochastic.Sliding.slide_rate
+#print axioms Saddle.Stochastic.Sliding.slide_rate

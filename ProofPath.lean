@@ -117,7 +117,158 @@ run_cmd do
       `Saddle.Hard.Rotation.Layered.cross, `Saddle.Hard.Rotation.band_saddle,
       `Saddle.Hard.Rotation.pole_length, `Saddle.Hard.Rotation.stop_output,
       `Saddle.Hard.Rotation.predict_meas])]
-  for (root,expected) in base ++ extra do
+  let stochastic : List (Name × List Name) := [
+    (`Saddle.Holder.Raw.original_exists, [
+      `Saddle.Holder.solution_exists,
+      `Saddle.Holder.phi_lip,
+      `Saddle.Holder.inclusion,
+      `Saddle.Holder.prox_map,
+      `Saddle.Holder.prox_contraction,
+      `Saddle.Holder.Raw.original_strict,
+      `Saddle.Holder.Data.rescale]),
+    (`Saddle.Holder.scalar_threshold, [
+      `Saddle.Holder.maximum,
+      `Saddle.Holder.peak_value,
+      `Saddle.Holder.model_scalar]),
+    (`Saddle.Holder.Data.stage, [
+      `Saddle.Holder.Data.model,
+      `Saddle.Holder.Data.segment,
+      `Saddle.Holder.modelL_le_iff]),
+    (`Saddle.Noisy.Draws.of_fresh, [
+      `Saddle.Noisy.conditional_moments]),
+    (`Saddle.Noisy.Run.contraction, [
+      `Saddle.Noisy.Run.asymmetric,
+      `Saddle.Noisy.Step.energy_drop,
+      `Saddle.Noisy.Step.before_residual,
+      `Saddle.Noisy.augmented_lower]),
+    (`Saddle.Stochastic.solver, [
+      `Saddle.Stochastic.one_step,
+      `Saddle.Stochastic.solve_shift,
+      `Saddle.Oracle.Trace.solve_all]),
+    (`Saddle.Stochastic.theorem54, [
+      `Saddle.Stochastic.two_level,
+      `Saddle.Stochastic.path_cost,
+      `Saddle.Stochastic.accuracy,
+      `Saddle.Stochastic.stage,
+      `Saddle.Stochastic.scalar_stage,
+      `Saddle.Stochastic.solver,
+      `Saddle.Noisy.execute,
+      `Saddle.Noisy.Run.contraction,
+      `Saddle.Noisy.Draws.reply,
+      `Saddle.Noisy.Batch.noise,
+      `Saddle.Holder.Solution.problem_parameters,
+      `Saddle.Stochastic.sample_cost,
+      `Saddle.Stochastic.solution_swap,
+      `Saddle.Stochastic.coupling_sum]),
+    (`Saddle.Holder.theorem54_original, [
+      `Saddle.Stochastic.theorem54,
+      `Saddle.Holder.OriginalSamples.normalized_draws,
+      `Saddle.Holder.normalize_draws,
+      `Saddle.Holder.returned_accuracy,
+      `Saddle.Holder.Raw.original_strict,
+      `Saddle.Holder.solution_exists,
+      `Saddle.Oracle.Trace.Separate.readG]),
+    (`Saddle.Stochastic.smooth_separation, [
+      `Saddle.Stochastic.smooth_coupling,
+      `Saddle.Stochastic.smooth_work]),
+    (`Saddle.Stochastic.holder_growth, [
+      `Saddle.Stochastic.last_radius]),
+    (`Saddle.Stochastic.Sliding.geometric_bound, [
+      `Saddle.Stochastic.Sliding.geometric_identity,
+      `Saddle.Stochastic.Sliding.term_power,
+      `Saddle.Stochastic.last_radius]),
+    (`Saddle.Stochastic.Sliding.Run.rate, [
+      `Saddle.Stochastic.Sliding.Exec.certificate,
+      `Saddle.Stochastic.Sliding.transfer,
+      `Saddle.Stochastic.Sliding.descend,
+      `Saddle.Stochastic.Sliding.Pair.payment_mean,
+      `Saddle.Stochastic.Sliding.price,
+      `Saddle.Stochastic.Sliding.Exec.moments]),
+    (`Saddle.Stochastic.Sliding.arranged_series, [
+      `Saddle.Stochastic.Sliding.k5_le_k6,
+      `Saddle.Stochastic.Sliding.k7]),
+    (`Saddle.Stochastic.Sliding.proposition52, [
+      `Saddle.Stochastic.Sliding.restart_run,
+      `Saddle.Stochastic.Sliding.routed_laws,
+      `Saddle.Stochastic.Sliding.slide_run,
+      `Saddle.Stochastic.Sliding.valid_solve,
+      `Saddle.Stochastic.Sliding.route_observed,
+      `Saddle.Stochastic.Sliding.sliding52,
+      `Saddle.Stochastic.Sliding.sliding_stage,
+      `Saddle.Stochastic.Sliding.half_radius,
+      `Saddle.Stochastic.Sliding.Run.rate,
+      `Saddle.Stochastic.Sliding.arranged_series,
+      `Saddle.Stochastic.Sliding.separate_cost]),
+    (`Saddle.Variance.Method.actual_D1, [
+      `Saddle.Variance.Method.actual_lower,
+      `Saddle.Variance.Method.lower,
+      `Saddle.Variance.Method.two_point,
+      `Saddle.Variance.Method.adaptive,
+      `Saddle.Variance.Method.finite_bound,
+      `Saddle.Variance.gaussian_step,
+      `Saddle.Variance.gaussian_affinity,
+      `Saddle.Variance.Method.first_stop,
+      `Saddle.Variance.Method.calls_eq,
+      `Saddle.Variance.Method.risk_eq,
+      `Saddle.Variance.Method.joint_run]),
+    (`Saddle.Hard.Sample.Multi.table_G, [
+      `Saddle.PaperCheck.sphere_price,
+      `Saddle.Hard.Sample.Multi.coupling_sphere,
+      `Saddle.Hard.Sample.Multi.stage_factor,
+      `Saddle.Hard.Sample.Multi.actual,
+      `Saddle.Hard.Sample.Multi.simulation]),
+    (`Saddle.Hard.Sample.Multi.squared_f, [
+      `Saddle.Hard.Sample.Multi.relative_f,
+      `Saddle.Hard.Sample.radius_first,
+      `Saddle.Hard.Sample.Multi.stage_factor]),
+    (`Saddle.Hard.Sample.Multi.squared_g, [
+      `Saddle.Hard.Sample.Multi.relative_g,
+      `Saddle.Hard.Sample.radius_first,
+      `Saddle.Hard.Sample.Multi.stage_factor]),
+    (`Saddle.Holder.Data.diameter, [
+      `Saddle.Holder.Supports.mono]),
+    (`Saddle.Noisy.Fresh.batch, [
+      `Saddle.Noisy.Draws.of_fresh]),
+    (`Saddle.Noisy.Fresh.observed, [
+      `Saddle.Noisy.conditional_moments,
+      `Saddle.Noisy.Noise.of_conditional]),
+    (`Saddle.Holder.theorem54_fresh, [
+      `Saddle.Noisy.scheduled_samples,
+      `Saddle.Noisy.Fresh.batch,
+      `Saddle.Noisy.Draws.of_fresh,
+      `Saddle.Holder.theorem54_original,
+      `Saddle.Stochastic.solver,
+      `Saddle.Noisy.Run.contraction,
+      `Saddle.Oracle.Trace.solve_all]),
+    (`Saddle.Stochastic.Sliding.billed, [
+      `Saddle.Stochastic.Sliding.matches_solve,
+      `Saddle.Stochastic.Sliding.charges_ofFn,
+      `Saddle.Stochastic.Sliding.matches_iterate]),
+    (`Saddle.Stochastic.Sliding.proposition52_fresh, [
+      `Saddle.Stochastic.Sliding.proposition52_original,
+      `Saddle.Stochastic.Sliding.Observed.normalize,
+      `Saddle.Noisy.Fresh.observed,
+      `Saddle.Stochastic.Sliding.sampled_correct,
+      `Saddle.Stochastic.Sliding.coupled_correct,
+      `Saddle.Stochastic.Sliding.billed,
+      `Saddle.Stochastic.Sliding.restart_run,
+      `Saddle.Stochastic.Sliding.Run.rate,
+      `Saddle.Stochastic.Sliding.arranged_series,
+      `Saddle.Stochastic.Sliding.separate_cost]),
+    (`Saddle.Hard.Sample.Multi.squared_G, [
+      `Saddle.Hard.Sample.Multi.table_G,
+      `Saddle.PaperCheck.sphere_price]),
+    (`Saddle.Hard.Sample.Multi.remainder_pair, [
+      `Saddle.Hard.Sample.Multi.remainder_data,
+      `Saddle.Oracle.remove_lip]),
+    (`Saddle.Variance.Method.saddle_D1, [
+      `Saddle.Variance.Method.actual_D1,
+      `Saddle.Variance.Method.actual_lower,
+      `Saddle.Variance.Method.calls_eq,
+      `Saddle.Variance.Method.risk_eq,
+      `Saddle.Variance.saddle,
+      `Saddle.Variance.swapped_saddle])]
+  for (root,expected) in base ++ extra ++ stochastic do
     let mut seen := NameSet.empty
     let mut todo := [root]
     while !todo.isEmpty do
